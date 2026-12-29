@@ -390,6 +390,16 @@ function toHex(buf: ArrayBuffer): string {
 		.join("");
 }
 
+function decodeEntities(str: string): string {
+	return str
+		.replaceAll("&quot;", '"')
+		.replaceAll("&#39;", "'")
+		.replaceAll("&#x27;", "'")
+		.replaceAll("&lt;", "<")
+		.replaceAll("&gt;", ">")
+		.replaceAll("&amp;", "&");
+}
+
 const STOP_WORDS = new Set([
 	"the",
 	"and",
@@ -625,22 +635,24 @@ export async function runEdgeTool(toolId: string, input: JsonObject): Promise<Js
 			const contentType = resp.headers.get("content-type") ?? "";
 			const rawText = (await resp.text()).slice(0, 200_000);
 			const titleMatch = rawText.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-			const title = titleMatch ? titleMatch[1].replaceAll(/\s+/g, " ").trim() : "";
+			const title = titleMatch ? decodeEntities(titleMatch[1].replaceAll(/\s+/g, " ").trim()) : "";
 			const meta: Record<string, string> = {};
 			const metaRegex =
 				/<meta\s+[^>]*?(?:name|property)=["']([^"']+)["'][^>]*?content=["']([^"']*)["'][^>]*>/gi;
 			let mm: RegExpExecArray | null;
 			while ((mm = metaRegex.exec(rawText)) !== null) {
-				meta[mm[1].toLowerCase()] = mm[2];
+				meta[mm[1].toLowerCase()] = decodeEntities(mm[2]);
 			}
 			const headings: Array<string> = [];
 			const hRegex = /<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi;
 			let hm: RegExpExecArray | null;
 			while ((hm = hRegex.exec(rawText)) !== null && headings.length < 15) {
-				const clean = hm[1]
-					.replaceAll(/<[^>]+>/g, "")
-					.replaceAll(/\s+/g, " ")
-					.trim();
+				const clean = decodeEntities(
+					hm[1]
+						.replaceAll(/<[^>]+>/g, "")
+						.replaceAll(/\s+/g, " ")
+						.trim(),
+				);
 				if (clean) {
 					headings.push(clean);
 				}

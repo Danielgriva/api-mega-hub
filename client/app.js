@@ -352,7 +352,7 @@ function renderCatalogPage() {
 							${edgeBadge}
 							${verBadge}
 						</span>
-						<span class="api-row-desc">${escapeHtml(a.desc)}</span>
+						<span class="api-row-desc">${escapeHtml(a.desc.length >= 168 ? a.desc.replace(/[,;:\s]+$/, "") + "…" : a.desc)}</span>
 						<span class="api-row-meta">
 							<span>${escapeHtml(a.id)}</span>
 							${cats ? `<span>· ${cats}</span>` : ""}
@@ -454,6 +454,9 @@ async function inspectApifyLive(api) {
 		state.selectedInspectData = json;
 		if (json.ok && json.actor) {
 			const a = json.actor;
+			if (a.description) {
+				$("insp-desc").textContent = a.description;
+			}
 			$("tele-status").textContent = `200 OK · ${json.latencyMs}ms`;
 			$("tele-reliability").textContent =
 				a.successRate !== null && a.successRate !== undefined ? `${a.successRate}%` : "No 30d data";
@@ -593,7 +596,14 @@ function buildSchemaForm(schema) {
 				return "";
 			}
 			const title = def.title || key;
-			const desc = (def.description || "").replaceAll(/<[^>]+>/g, "").slice(0, 140);
+			const desc = (def.description || "")
+				.replaceAll(/<[^>]+>/g, "")
+				.replaceAll(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+				.replaceAll(/\*\*([^*]+)\*\*/g, "$1")
+				.replaceAll(/`([^`]+)`/g, "$1")
+				.replaceAll(/\s+/g, " ")
+				.trim()
+				.slice(0, 140);
 			const type = def.type || "string";
 			let val = def.prefill ?? def.default ?? def.example;
 
@@ -998,7 +1008,11 @@ function renderEdgeToolList() {
 function selectEdgeTool(tool) {
 	state.activeEdgeTool = tool;
 	document.querySelectorAll(".edge-item").forEach((el) => {
-		el.classList.toggle("is-active", el.dataset.edgeId === tool.id);
+		const active = el.dataset.edgeId === tool.id;
+		el.classList.toggle("is-active", active);
+		if (active) {
+			el.scrollIntoView({ block: "nearest" });
+		}
 	});
 	$("edge-active-title").textContent = tool.title;
 	$("edge-active-desc").textContent = tool.description;
@@ -1178,7 +1192,7 @@ function renderPipeline() {
 					<button type="button" class="btn-ghost btn-xs" data-remove-step="${idx}">Remove</button>
 				</div>
 				<label class="field-label" for="pipe-input-${idx}">Input JSON (use "{{prev}}" to pipe previous output)</label>
-				<textarea id="pipe-input-${idx}" class="mono-textarea" rows="3" data-step-json="${idx}">${escapeHtml(JSON.stringify(step.input, null, 2))}</textarea>
+				<textarea id="pipe-input-${idx}" class="mono-textarea" rows="${Math.min(Math.max(JSON.stringify(step.input, null, 2).split("\n").length, 3), 8)}" data-step-json="${idx}">${escapeHtml(JSON.stringify(step.input, null, 2))}</textarea>
 			</div>
 		`,
 		)

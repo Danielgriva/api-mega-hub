@@ -44,9 +44,11 @@
 
 	--shadow-sheet: 0 1px 2px hsla(220, 20%, 10%, 0.04), 0 8px 24px hsla(220, 20%, 10%, 0.06);
 	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	color-scheme: light;
 }
 
 html[data-theme="ink"] {
+	color-scheme: dark;
 	--bg-canvas: hsl(220, 13%, 9.5%);
 	--bg-surface: hsl(220, 12%, 12.5%);
 	--bg-recessed: hsl(220, 12%, 16%);
