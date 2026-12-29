@@ -31,8 +31,11 @@
 				</a>
 
 				<nav class="primary-nav" aria-label="Primary workspaces">
-					<button type="button" class="nav-tab is-active" data-view="workbench" id="nav-workbench">
-						Workbench
+					<button type="button" class="nav-tab is-active" data-view="apps" id="nav-apps">
+						Live Apps <span class="nav-count">11</span>
+					</button>
+					<button type="button" class="nav-tab" data-view="workbench" id="nav-workbench">
+						All 9,766 APIs
 					</button>
 					<button type="button" class="nav-tab" data-view="edge" id="nav-edge">
 						Zero-Key Edge <span class="nav-count">14</span>
@@ -65,8 +68,69 @@
 		</header>
 
 		<main class="page-shell">
-			<!-- WORKSPACE 1: UNIFIED WORKBENCH -->
-			<section class="workspace is-active" id="view-workbench" aria-labelledby="main-heading">
+			<!-- WORKSPACE 0 (DEFAULT): LIVE APPS SUITE COVERING ALL 23+ CATEGORIES -->
+			<section class="workspace is-active" id="view-apps" aria-labelledby="apps-main-heading">
+				<div class="editorial-header">
+					<div class="editorial-lead">
+						<p class="kicker">
+							Live Multi-Category Operating Suite · Powered by
+							<a
+								href="https://github.com/cporter202/API-mega-list"
+								target="_blank"
+								rel="noopener noreferrer"
+								>cporter202/API-mega-list</a
+							>
+						</p>
+						<h1 id="apps-main-heading">
+							All <em>9,766 working APIs</em>, put to work in one live suite.
+						</h1>
+						<p class="lead-copy">
+							Every category in the Mega List powers a real, live feature below—from SEO grading,
+							lead enrichment with CSV CRM export, live jobs, arXiv AI research, GitHub radar, and
+							YouTube social drafting to e-commerce FX scanning, city weather, ESPN sports, Steam
+							deals, and 1-click MCP configs. Click any underlying Mega List API to launch it
+							directly.
+						</p>
+					</div>
+
+					<dl class="telemetry-ledger" aria-label="Platform capabilities">
+						<div class="ledger-cell">
+							<dt>Working APIs</dt>
+							<dd class="tabular" id="apps-stat-working">9,766</dd>
+							<span class="ledger-sub">live &amp; verified</span>
+						</div>
+						<div class="ledger-cell">
+							<dt>Live App Suites</dt>
+							<dd class="tabular">11</dd>
+							<span class="ledger-sub">all 23+ categories</span>
+						</div>
+						<div class="ledger-cell">
+							<dt>Zero-Key Ready</dt>
+							<dd class="tabular">24</dd>
+							<span class="ledger-sub">edge apps &amp; utilities</span>
+						</div>
+						<div class="ledger-cell">
+							<dt>Dead Filtered</dt>
+							<dd class="tabular" id="apps-stat-dead">2,129</dd>
+							<span class="ledger-sub">removed from 11,895</span>
+						</div>
+					</dl>
+				</div>
+
+				<div class="apps-layout">
+					<aside class="apps-rail" aria-label="Integrated applications">
+						<div class="pane-header">
+							<span class="pane-caption">Category Workspaces</span>
+							<span class="mono-meta">23+ cats</span>
+						</div>
+						<nav id="apps-rail-nav" class="apps-rail-nav"></nav>
+					</aside>
+					<div id="apps-stage" class="apps-stage"></div>
+				</div>
+			</section>
+
+			<!-- WORKSPACE 1: UNIFIED WORKBENCH (ALL 9,766 APIs) -->
+			<section class="workspace" id="view-workbench" aria-labelledby="main-heading">
 				<div class="editorial-header">
 					<div class="editorial-lead">
 						<p class="kicker">
@@ -78,9 +142,9 @@
 								>cporter202/API-mega-list</a
 							>
 						</p>
-						<h1 id="main-heading">
+						<h2 id="main-heading" class="editorial-h1">
 							Every working API in the <em>Mega List</em>, executable from one workbench.
-						</h1>
+						</h2>
 						<p class="lead-copy">
 							Audited live against upstream endpoints across Apify, ApyHub, APIMesa, and Blotato.
 							Select any API to pull its live input schema, 30-day run reliability, documentation,

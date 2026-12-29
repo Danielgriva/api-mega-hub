@@ -3,6 +3,8 @@
    Integrates all 9,766 verified working APIs + 14 Zero-Key Cloudflare Edge APIs
    ========================================================================== */
 
+import { initAppsSuite } from "./apps-ui.js";
+
 const VAULT_STORAGE_KEY = "api_mega_hub_vault_v1";
 const THEME_STORAGE_KEY = "api_mega_hub_theme_v1";
 const PAGE_SIZE = 40;
@@ -1544,7 +1546,7 @@ async function bootstrap() {
 	});
 	$("brand-home").addEventListener("click", (e) => {
 		e.preventDefault();
-		switchWorkspace("workbench");
+		switchWorkspace("apps");
 	});
 	$("theme-toggle-btn").addEventListener("click", toggleTheme);
 
@@ -1752,6 +1754,8 @@ async function bootstrap() {
 	const t = initialRes.totals;
 	$("stat-working").textContent = t.working_total.toLocaleString();
 	$("stat-dead").textContent = (t.raw_total - t.working_total).toLocaleString();
+	$("apps-stat-working").textContent = t.working_total.toLocaleString();
+	$("apps-stat-dead").textContent = (t.raw_total - t.working_total).toLocaleString();
 	$("stat-categories").textContent = String(initialRes.categories.length);
 	$("count-all").textContent = t.working_total.toLocaleString();
 	$("count-apify").textContent = t.apify_working.toLocaleString();
@@ -1777,7 +1781,67 @@ async function bootstrap() {
 	$("count-edge-linked").textContent = String(state.allApis.filter((a) => a.edgeToolId).length);
 	applyFilters();
 
-	// Auto-select top live Apify API immediately so user sees live telemetry & schema form
+	const appsSuite = initAppsSuite({
+		countForCategories: (cats) => {
+			if (!state.meta) {
+				return 0;
+			}
+			const catSet = new Set(cats);
+			let sum = 0;
+			state.meta.categories.forEach((c, idx) => {
+				if (catSet.has(c)) {
+					sum += state.meta.categoryCounts[idx] || 0;
+				}
+			});
+			return sum;
+		},
+		countMatchingQuery: (q) => {
+			const ql = String(q || "")
+				.trim()
+				.toLowerCase();
+			if (!ql) {
+				return state.allApis.length;
+			}
+			return state.allApis.filter((a) => a.searchHaystack.includes(ql)).length;
+		},
+		getMatchingApis: (cats, q, limit = 8) => {
+			const ql = String(q || "")
+				.trim()
+				.toLowerCase();
+			const catSet = new Set(cats || []);
+			const matched = state.allApis.filter((a) => {
+				if (catSet.size > 0 && !a.categories.some((c) => catSet.has(c))) {
+					return false;
+				}
+				if (ql && !a.searchHaystack.includes(ql)) {
+					return false;
+				}
+				return true;
+			});
+			matched.sort((a, b) => b.users30 - a.users30 || b.runs - a.runs);
+			return matched.slice(0, limit);
+		},
+		openApiInWorkbench: (apiId) => {
+			const found = state.allApis.find((a) => a.id === apiId);
+			switchWorkspace("workbench");
+			if (found) {
+				selectApi(found);
+			}
+		},
+		browseCategoryInWorkbench: (cat) => {
+			switchWorkspace("workbench");
+			state.providerFilter = "all";
+			document.querySelectorAll(".provider-chip").forEach((b) => {
+				b.classList.toggle("is-active", b.dataset.provider === "all");
+			});
+			state.categoryFilter = cat;
+			$("category-select").value = cat;
+			applyFilters();
+		},
+		switchWorkspace,
+	});
+
+	// Auto-select top live Apify API in Workbench background
 	const firstApify =
 		state.filteredApis.find((a) => a.provider === "apify") || state.filteredApis[0];
 	if (firstApify) {
@@ -1792,6 +1856,7 @@ async function bootstrap() {
 		$("hydration-status").textContent =
 			`${state.allApis.length.toLocaleString()} / ${t.working_total.toLocaleString()} verified live`;
 		applyFilters();
+		appsSuite.refreshMegaStrip();
 	} catch {
 		$("hydration-status").textContent = `${state.allApis.length.toLocaleString()} loaded`;
 	}

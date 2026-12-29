@@ -16,12 +16,21 @@ Every single unique listing in `cporter202/API-mega-list` (11,895 total) was aud
 
 ## What You Can Do on One Website
 
-- **Unified Workbench (9,766 Working APIs)**: Instant full-text search, 81 categories, provider & verified-creator filtering, and sorting by 30-day active users, total runs, rating, or success rate.
-- **Zero-Key Live Schema & Telemetry Inspector**: Clicking any Apify API fetches live 30-day run stats, build info, full Markdown README, and JSON `inputSchema` directly from `api.apify.com` and dynamically builds an interactive request form + live cURL / JavaScript / Python / Cloudflare Worker code snippets.
-- **One-Vault Live Upstream Execution**: Enter your optional provider key once in the browser-local Key Vault (`localStorage`, forwarded per-request via headers, never persisted server-side) to run any Apify, ApyHub, APIMesa, or Blotato API live through the Cloudflare Worker proxy.
-- **14 Zero-Key Native Edge APIs**: Run live DNS-over-HTTPS (`1.1.1.1`), live webpage metadata & OpenGraph extraction, `robots.txt`/sitemap auditing, JSON Schema inference & validation, API response shape analysis, OpenAPI validation, cURL-to-Fetch/Python conversion, Web Crypto HMAC-SHA256 webhook signing, text intelligence/PII anonymization, and data validation directly at the edge without any API key.
-- **Multi-API Pipeline Studio**: Chain multiple APIs into sequential workflows using `{{prev}}` output forwarding, execute live end-to-end, or export the workflow as runnable JavaScript.
-- **Live Parallel Edge Prober & Network Pulse**: Probe 12 real upstream APIs in parallel from Cloudflare's edge and browse the live Apify Store pulse.
+- **Live Multi-Category Apps Suite (All 23+ Mega List Categories)**:
+  1. **Run Everything Orchestrator** (_Agents · Automation · Integrations_): Enter any domain, city, or topic to fire live SEO, Lead Enricher, News, arXiv, GitHub, Jobs, and Weather APIs simultaneously and surface matching Mega List APIs.
+  2. **SEO & Domain Grader** (_SEO Tools · Domain Health_): Instant 0–100 live score across on-page SEO, HTTP security headers, `1.1.1.1` DNS, SPF/DMARC, `robots.txt`, and XML sitemaps.
+  3. **Lead Enricher & Browser CRM** (_Lead Generation · Business · Marketing_): Live tech stack, MX email provider, social links & public emails with persistent CRM storage, CSV export, and a Marketing UTM builder.
+  4. **Live Job Board** (_Jobs_): Real-time searchable remote & tech jobs from Remotive and Arbeitnow with bookmarking.
+  5. **News, AI & Open Source Desk** (_News · AI · Education · Open Source_): Live Hacker News & Spaceflight News, arXiv AI papers with PDF links, and GitHub high-star repository radar.
+  6. **Creator & Video Studio** (_Social Media · Videos · For Creators · Blotato_): Live YouTube oEmbed/article analysis with multi-platform drafts for X, LinkedIn, Instagram, and short-form video hooks.
+  7. **E-commerce Product & FX Scanner** (_E-commerce_): Live JSON-LD Product schema/price extractor + 9-currency FX converter.
+  8. **City, Travel & Real Estate Brief** (_Travel · Real Estate_): Live geocoding, current weather & 5-day forecast, Wikipedia brief, travel FX, and mortgage/rental yield calculator.
+  9. **Live Sports Scoreboard** (_Sports_): Real-time ESPN scoreboards for NBA, NFL, Premier League, UEFA Champions League, MLB, and NHL.
+  10. **Games & Steam Deals Radar** (_Games_): Live CheapShark Steam discounts + FreeToGame popular catalog.
+  11. **MCP & Developer Studio** (_MCP Servers · Developer Tools_): 1-click Claude Desktop / Cursor / Codex MCP config generator + 14 zero-key native edge developer APIs.
+- **All 9,766 Working APIs Workbench**: Instant full-text search, 81 categories, provider & verified-creator filtering, live zero-key upstream Apify schema/telemetry/README inspection, live code snippets, and one-vault execution across Apify, ApyHub, APIMesa, and Blotato.
+- **Multi-API Pipeline Studio**: Chain any Edge and catalog APIs with `{{prev}}` output forwarding, execute live end-to-end, or export runnable JavaScript.
+- **Live Parallel Edge Prober & Network Pulse**: Probe 12 live upstream endpoints in parallel from Cloudflare's edge and browse the cached live Apify Store pulse.
 
 ## Architecture
 

@@ -90,3 +90,19 @@ it("rejects invalid Apify actor identifiers cleanly", async () => {
 	const res = await exports.default.fetch("https://example.com/api/apify/actor/invalid..id");
 	expect(res.status).toBe(400);
 });
+
+it("blocks private/SSRF targets on SEO audit and lead enricher apps", async () => {
+	const seoRes = await exports.default.fetch("https://example.com/api/app/seo-audit", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ url: "http://127.0.0.1:8080" }),
+	});
+	expect(seoRes.status).toBe(400);
+
+	const leadRes = await exports.default.fetch("https://example.com/api/app/lead-enrich", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ domain: "localhost" }),
+	});
+	expect(leadRes.status).toBe(400);
+});

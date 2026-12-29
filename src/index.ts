@@ -1,4 +1,16 @@
 import { env } from "cloudflare:workers";
+import {
+	runCityBriefApp,
+	runCreatorVideoApp,
+	runGamesApp,
+	runIntelApp,
+	runJobsApp,
+	runLeadEnrichApp,
+	runMegaOrchestrator,
+	runProductScanApp,
+	runSeoAuditApp,
+	runSportsApp,
+} from "./apps-api.ts";
 import { EDGE_TOOLS, runEdgeTool } from "./edge-tools.ts";
 import { isJsonObject } from "./types.ts";
 import type { JsonObject, JsonValue } from "./types.ts";
@@ -814,6 +826,88 @@ export default {
 
 			if (path === "/api/probe/batch" && request.method === "POST") {
 				return handleBatchProbe(request);
+			}
+
+			if (path.startsWith("/api/app/")) {
+				try {
+					if (path === "/api/app/seo-audit" && request.method === "POST") {
+						const body = await request.json<{ url?: string }>();
+						const data = await runSeoAuditApp(body.url ?? "");
+						return jsonResponse({ ok: true, edgeColo: colo, data });
+					}
+					if (path === "/api/app/lead-enrich" && request.method === "POST") {
+						const body = await request.json<{ domain?: string }>();
+						const data = await runLeadEnrichApp(body.domain ?? "");
+						return jsonResponse({ ok: true, edgeColo: colo, data });
+					}
+					if (path === "/api/app/jobs" && request.method === "GET") {
+						const data = await runJobsApp(
+							url.searchParams.get("q") ?? "",
+							url.searchParams.get("category") ?? "all",
+						);
+						return jsonResponse({ ok: true, edgeColo: colo, data }, 200, {
+							"Cache-Control": "public, max-age=180",
+						});
+					}
+					if (path === "/api/app/intel" && request.method === "GET") {
+						const data = await runIntelApp(
+							url.searchParams.get("tab") ?? "news",
+							url.searchParams.get("q") ?? "",
+						);
+						return jsonResponse({ ok: true, edgeColo: colo, data }, 200, {
+							"Cache-Control": "public, max-age=120",
+						});
+					}
+					if (path === "/api/app/creator-video" && request.method === "POST") {
+						const body = await request.json<{ url?: string; angle?: string }>();
+						const data = await runCreatorVideoApp(body.url ?? "", body.angle ?? "editorial");
+						return jsonResponse({ ok: true, edgeColo: colo, data });
+					}
+					if (path === "/api/app/product-scan" && request.method === "POST") {
+						const body = await request.json<{
+							url?: string;
+							amount?: number;
+							currency?: string;
+						}>();
+						const data = await runProductScanApp(
+							body.url ?? "",
+							Number(body.amount) || 0,
+							body.currency ?? "USD",
+						);
+						return jsonResponse({ ok: true, edgeColo: colo, data });
+					}
+					if (path === "/api/app/city-brief" && request.method === "GET") {
+						const data = await runCityBriefApp(url.searchParams.get("city") ?? "Manila");
+						return jsonResponse({ ok: true, edgeColo: colo, data }, 200, {
+							"Cache-Control": "public, max-age=300",
+						});
+					}
+					if (path === "/api/app/sports" && request.method === "GET") {
+						const data = await runSportsApp(url.searchParams.get("league") ?? "nba");
+						return jsonResponse({ ok: true, edgeColo: colo, data }, 200, {
+							"Cache-Control": "public, max-age=60",
+						});
+					}
+					if (path === "/api/app/games" && request.method === "GET") {
+						const data = await runGamesApp(url.searchParams.get("q") ?? "");
+						return jsonResponse({ ok: true, edgeColo: colo, data }, 200, {
+							"Cache-Control": "public, max-age=180",
+						});
+					}
+					if (path === "/api/app/orchestrate" && request.method === "POST") {
+						const body = await request.json<{ query?: string }>();
+						const data = await runMegaOrchestrator(body.query ?? "");
+						return jsonResponse({ ok: true, edgeColo: colo, data });
+					}
+				} catch (error) {
+					return jsonResponse(
+						{
+							ok: false,
+							error: error instanceof Error ? error.message : "Application request failed",
+						},
+						400,
+					);
+				}
 			}
 
 			return jsonResponse({ ok: false, error: `Unknown API route: ${path}` }, 404);
