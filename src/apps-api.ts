@@ -1251,7 +1251,10 @@ export async function runCityBriefApp(cityQuery: string): Promise<JsonObject> {
 		wiki: wiki
 			? {
 					title: wiki.title ?? loc.name,
-					extract: (wiki.extract ?? "").slice(0, 420),
+					extract:
+						(wiki.extract ?? "").length > 360
+							? `${(wiki.extract ?? "").slice(0, 360).replace(/\s+\S*$/, "")}…`
+							: (wiki.extract ?? ""),
 					thumbnail: wiki.thumbnail?.source ?? "",
 					url: wiki.content_urls?.desktop?.page ?? "",
 				}

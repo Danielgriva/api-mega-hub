@@ -20,6 +20,7 @@
 
 	--accent-signal: hsl(13, 76%, 45%);
 	--accent-signal-hover: hsl(13, 80%, 38%);
+	--accent-signal-bg: hsl(13, 52%, 93%);
 	--accent-emerald: hsl(154, 58%, 28%);
 	--accent-emerald-bg: hsl(154, 42%, 93%);
 	--accent-blueprint: hsl(212, 54%, 34%);
@@ -64,6 +65,7 @@ html[data-theme="ink"] {
 
 	--accent-signal: hsl(14, 78%, 55%);
 	--accent-signal-hover: hsl(14, 82%, 62%);
+	--accent-signal-bg: hsl(13, 34%, 19%);
 	--accent-emerald: hsl(154, 52%, 52%);
 	--accent-emerald-bg: hsl(154, 30%, 16%);
 	--accent-blueprint: hsl(210, 66%, 66%);
@@ -157,12 +159,12 @@ a:hover {
 .masthead-inner {
 	max-width: 1520px;
 	margin: 0 auto;
-	padding: 0 24px;
+	padding: 0 20px;
 	height: 60px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 20px;
+	gap: 12px;
 }
 
 .brand {
@@ -211,25 +213,30 @@ a:hover {
 .primary-nav {
 	display: flex;
 	align-items: center;
-	gap: 4px;
+	gap: 2px;
 	height: 100%;
 	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.primary-nav::-webkit-scrollbar {
+	display: none;
 }
 
 .nav-tab {
 	position: relative;
 	height: 100%;
-	padding: 0 14px;
+	padding: 0 11px;
 	border: 0;
 	background: transparent;
 	color: var(--ink-secondary);
 	font-family: var(--font-sans);
-	font-size: 0.875rem;
+	font-size: 0.84rem;
 	font-weight: 500;
 	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
+	gap: 5px;
 	white-space: nowrap;
 	transition: color 150ms var(--ease);
 }
@@ -817,7 +824,7 @@ button:disabled {
 }
 
 .prov-blotato {
-	background: hsl(13, 52%, 93%);
+	background: var(--accent-signal-bg);
 	color: var(--accent-signal);
 }
 

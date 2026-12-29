@@ -98,7 +98,7 @@ export const APP_MODULES = [
 		label: "Games & Steam Deals",
 		tag: "Games",
 		categories: ["Games"],
-		desc: "Live Steam discounts with Metacritic & savings percentages from CheapShark plus popular free-to-play titles from FreeToGame.",
+		desc: "Live Steam Store pricing, discounts & Metacritic scores plus popular free-to-play titles from FreeToGame.",
 	},
 	{
 		id: "mcp",
@@ -1319,23 +1319,23 @@ export function initAppsSuite(ctx) {
 					}
 					const d = json.data;
 					out.innerHTML = `
-						<div class="pane-caption" style="margin-bottom:10px">${d.deals.length} live Steam deals · ${d.freeGames.length} free-to-play games (${d.latencyMs}ms)</div>
+						<div class="pane-caption" style="margin-bottom:10px">${d.deals.length} live Steam Store titles · ${d.freeGames.length} free-to-play games (${d.latencyMs}ms)</div>
 						<div class="jobs-grid">
 							${d.deals
 								.slice(0, 9)
 								.map(
 									(g) => `<div class="info-card">
 										<div class="api-row-top">
-											<span class="provider-pill prov-edge">-${g.savingsPct}% OFF</span>
-											<span class="mono-meta">$${esc(g.salePrice)} (was $${esc(g.normalPrice)})</span>
+											<span class="provider-pill ${g.savingsPct > 0 ? "prov-edge" : "prov-apimesa"}">${g.savingsPct > 0 ? `-${g.savingsPct}% OFF` : "STEAM"}</span>
+											<span class="mono-meta">${g.salePrice === "Free / TBA" ? "Free / TBA" : `$${esc(g.salePrice)}`}${g.savingsPct > 0 && g.normalPrice ? ` (was $${esc(g.normalPrice)})` : ""}</span>
 										</div>
 										<h4><a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a></h4>
-										<p class="mono-meta">Steam Rating: ${esc(g.steamRating || "N/A")}% · Metacritic: ${esc(g.metacritic || "N/A")}</p>
+										<p class="mono-meta">Steam Store · Metacritic: ${esc(g.metacritic || "N/A")}</p>
 									</div>`,
 								)
 								.join("")}
 							${d.freeGames
-								.slice(0, 6)
+								.slice(0, 9)
 								.map(
 									(g) => `<div class="info-card">
 										<div class="api-row-top">
