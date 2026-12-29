@@ -1341,19 +1341,15 @@ export async function runSportsApp(leagueKey: string): Promise<JsonObject> {
 }
 
 // ============================================================================
-// APP 9: Live Games & Steam Deals Radar (CheapShark + FreeToGame)
+// APP 9: Live Games & Steam Store Radar (Steam Store API + FreeToGame)
 // ============================================================================
 
-interface CheapSharkDeal {
-	title: string;
-	salePrice: string;
-	normalPrice: string;
-	savings: string;
-	metacriticScore: string;
-	steamRatingPercent: string;
-	steamAppID: string;
-	dealID: string;
-	thumb: string;
+interface SteamStoreItem {
+	id: number;
+	name: string;
+	tiny_image?: string;
+	metascore?: string;
+	price?: { currency?: string; initial?: number; final?: number };
 }
 
 interface FreeGame {
@@ -1370,12 +1366,11 @@ interface FreeGame {
 export async function runGamesApp(query: string): Promise<JsonObject> {
 	const started = Date.now();
 	const q = query.trim();
-	const dealsUrl = q
-		? `https://www.cheapshark.com/api/1.0/deals?storeID=1&title=${encodeURIComponent(q)}&pageSize=14`
-		: "https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=25&pageSize=14";
+	const steamTerm = q || "rpg";
+	const steamUrl = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(steamTerm)}&l=english&cc=US`;
 
-	const [dealsRes, freeRes] = await Promise.all([
-		fetch(dealsUrl, {
+	const [steamRes, freeRes] = await Promise.all([
+		fetch(steamUrl, {
 			headers: { "User-Agent": USER_AGENT },
 			signal: AbortSignal.timeout(8000),
 		}).catch(() => null),
@@ -1385,42 +1380,51 @@ export async function runGamesApp(query: string): Promise<JsonObject> {
 		}).catch(() => null),
 	]);
 
-	const deals: Array<JsonObject> =
-		dealsRes && dealsRes.ok
-			? ((await dealsRes.json<Array<CheapSharkDeal>>()) ?? []).slice(0, 14).map((d) => ({
-					title: d.title,
-					salePrice: d.salePrice,
-					normalPrice: d.normalPrice,
-					savingsPct: Math.round(Number.parseFloat(d.savings) || 0),
-					metacritic: d.metacriticScore,
-					steamRating: d.steamRatingPercent,
-					url: d.steamAppID
-						? `https://store.steampowered.com/app/${d.steamAppID}`
-						: `https://www.cheapshark.com/redirect?dealID=${d.dealID}`,
-					thumb: d.thumb,
-				}))
-			: [];
+	const steamJson =
+		steamRes && steamRes.ok
+			? await steamRes.json<{ items?: Array<SteamStoreItem> }>()
+			: { items: [] };
+
+	const deals: Array<JsonObject> = (steamJson.items ?? []).slice(0, 9).map((d) => {
+		const initial = (d.price?.initial ?? 0) / 100;
+		const finalPrice = (d.price?.final ?? 0) / 100;
+		const savingsPct =
+			initial > 0 && finalPrice < initial
+				? Math.round(((initial - finalPrice) / initial) * 100)
+				: 0;
+		return {
+			title: d.name,
+			salePrice: finalPrice > 0 ? finalPrice.toFixed(2) : "Free / TBA",
+			normalPrice: initial > 0 ? initial.toFixed(2) : "",
+			savingsPct,
+			metacritic: d.metascore || "N/A",
+			url: `https://store.steampowered.com/app/${d.id}`,
+			thumb: d.tiny_image ?? "",
+		};
+	});
 
 	const freeRaw = freeRes && freeRes.ok ? ((await freeRes.json<Array<FreeGame>>()) ?? []) : [];
 	const qLower = q.toLowerCase();
-	const freeGames: Array<JsonObject> = freeRaw
-		.filter(
-			(g) =>
-				!qLower || `${g.title} ${g.genre} ${g.short_description}`.toLowerCase().includes(qLower),
-		)
-		.slice(0, 12)
-		.map((g) => ({
-			title: g.title,
-			genre: g.genre,
-			platform: g.platform,
-			publisher: g.publisher,
-			description: g.short_description,
-			url: g.game_url,
-			thumb: g.thumbnail,
-		}));
+	const freeGames: Array<JsonObject> = [];
+	for (const g of freeRaw) {
+		if (!qLower || `${g.title} ${g.genre} ${g.short_description}`.toLowerCase().includes(qLower)) {
+			freeGames.push({
+				title: g.title,
+				genre: g.genre,
+				platform: g.platform,
+				publisher: g.publisher,
+				description: g.short_description,
+				url: g.game_url,
+				thumb: g.thumbnail,
+			});
+			if (freeGames.length >= 9) {
+				break;
+			}
+		}
+	}
 
 	return {
-		query: q || "Top Deals & Popular Free-to-Play",
+		query: q || "Featured Steam & Free-to-Play",
 		latencyMs: Date.now() - started,
 		deals,
 		freeGames,
