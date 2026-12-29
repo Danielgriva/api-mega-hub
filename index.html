@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>API Mega Hub — 9,766 Verified Working APIs in One Live Workbench</title>
+		<meta
+			name="description"
+			content="Inspect live schemas, probe upstream health, chain multi-API pipelines, and execute all 9,766 verified working APIs from cporter202/API-mega-list on one Cloudflare Workers platform."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="/client/styles.css" />
+	</head>
+	<body>
+		<div class="paper-grain" aria-hidden="true"></div>
+
+		<!-- Masthead -->
+		<header class="masthead" id="masthead">
+			<div class="masthead-inner">
+				<a href="#workbench" class="brand" id="brand-home" aria-label="API Mega Hub Home">
+					<span class="brand-mark" aria-hidden="true">M</span>
+					<span class="brand-copy">
+						<span class="brand-title">API Mega Hub</span>
+						<span class="brand-meta" id="edge-colo-label">Cloudflare Edge · Live Gateway</span>
+					</span>
+				</a>
+
+				<nav class="primary-nav" aria-label="Primary workspaces">
+					<button type="button" class="nav-tab is-active" data-view="workbench" id="nav-workbench">
+						Workbench
+					</button>
+					<button type="button" class="nav-tab" data-view="edge" id="nav-edge">
+						Zero-Key Edge <span class="nav-count">14</span>
+					</button>
+					<button type="button" class="nav-tab" data-view="pipeline" id="nav-pipeline">
+						Pipeline Studio <span class="nav-count" id="pipeline-count-badge">4</span>
+					</button>
+					<button type="button" class="nav-tab" data-view="pulse" id="nav-pulse">
+						Live Pulse &amp; Audit
+					</button>
+				</nav>
+
+				<div class="masthead-actions">
+					<button type="button" class="btn-outline" id="open-vault-btn">
+						<span class="status-indicator" id="vault-dot" aria-hidden="true"></span>
+						<span>Key Vault</span>
+						<span class="mono-tag" id="vault-count">0/4</span>
+					</button>
+					<button
+						type="button"
+						class="btn-icon"
+						id="theme-toggle-btn"
+						title="Switch paper and ink theme"
+						aria-label="Switch theme"
+					>
+						<span id="theme-toggle-label">Ink</span>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<main class="page-shell">
+			<!-- WORKSPACE 1: UNIFIED WORKBENCH -->
+			<section class="workspace is-active" id="view-workbench" aria-labelledby="main-heading">
+				<div class="editorial-header">
+					<div class="editorial-lead">
+						<p class="kicker">
+							Index &amp; Execution Gateway · Source:
+							<a
+								href="https://github.com/cporter202/API-mega-list"
+								target="_blank"
+								rel="noopener noreferrer"
+								>cporter202/API-mega-list</a
+							>
+						</p>
+						<h1 id="main-heading">
+							Every working API in the <em>Mega List</em>, executable from one workbench.
+						</h1>
+						<p class="lead-copy">
+							Audited live against upstream endpoints across Apify, ApyHub, APIMesa, and Blotato.
+							Select any API to pull its live input schema, 30-day run reliability, documentation,
+							code snippets, or execute it directly through the Cloudflare edge proxy.
+						</p>
+					</div>
+
+					<dl class="telemetry-ledger" aria-label="Verification statistics">
+						<div class="ledger-cell">
+							<dt>Verified Working</dt>
+							<dd class="tabular" id="stat-working">9,766</dd>
+							<span class="ledger-sub">of 11,895 audited</span>
+						</div>
+						<div class="ledger-cell">
+							<dt>Dead Filtered</dt>
+							<dd class="tabular" id="stat-dead">2,129</dd>
+							<span class="ledger-sub">404 / private removed</span>
+						</div>
+						<div class="ledger-cell">
+							<dt>Categories</dt>
+							<dd class="tabular" id="stat-categories">81</dd>
+							<span class="ledger-sub">4 unified providers</span>
+						</div>
+						<div class="ledger-cell">
+							<dt>Zero-Key Ready</dt>
+							<dd class="tabular">9,442</dd>
+							<span class="ledger-sub">live schemas + 14 edge APIs</span>
+						</div>
+					</dl>
+				</div>
+
+				<!-- Filter & Search Bar -->
+				<div class="control-strip" role="search">
+					<div class="search-field">
+						<label for="catalog-search" class="sr-only">Search 9,766 working APIs</label>
+						<input
+							type="search"
+							id="catalog-search"
+							placeholder="Search 9,766 working APIs by name, capability, author, or endpoint... (press /)"
+							autocomplete="off"
+							spellcheck="false"
+						/>
+						<kbd class="kbd-hint">/</kbd>
+					</div>
+
+					<div class="filter-controls">
+						<label class="select-wrap" for="category-select">
+							<span class="select-label">Category</span>
+							<select id="category-select">
+								<option value="all">All Categories (81)</option>
+							</select>
+						</label>
+
+						<label class="select-wrap" for="sort-select">
+							<span class="select-label">Sort</span>
+							<select id="sort-select">
+								<option value="active">Most Active (30d)</option>
+								<option value="runs">Highest Total Runs</option>
+								<option value="success">Highest Success Rate</option>
+								<option value="rating">Highest Rated</option>
+								<option value="alpha">Title (A–Z)</option>
+							</select>
+						</label>
+
+						<label class="checkbox-pill" for="verified-only-chk">
+							<input type="checkbox" id="verified-only-chk" />
+							<span>Verified Creators</span>
+						</label>
+					</div>
+				</div>
+
+				<!-- Provider Switcher Strip -->
+				<div class="provider-bar" role="tablist" aria-label="Filter by API provider">
+					<button type="button" class="provider-chip is-active" data-provider="all" id="prov-all">
+						All Working <span class="chip-num" id="count-all">9,766</span>
+					</button>
+					<button type="button" class="provider-chip" data-provider="apify" id="prov-apify">
+						Apify Actors <span class="chip-num" id="count-apify">9,428</span>
+					</button>
+					<button type="button" class="provider-chip" data-provider="apimesa" id="prov-apimesa">
+						APIMesa <span class="chip-num" id="count-apimesa">170</span>
+					</button>
+					<button type="button" class="provider-chip" data-provider="apyhub" id="prov-apyhub">
+						ApyHub <span class="chip-num" id="count-apyhub">167</span>
+					</button>
+					<button type="button" class="provider-chip" data-provider="blotato" id="prov-blotato">
+						Blotato <span class="chip-num" id="count-blotato">1</span>
+					</button>
+					<button
+						type="button"
+						class="provider-chip"
+						data-provider="edge-linked"
+						id="prov-edge-linked"
+					>
+						Edge Instant Ready <span class="chip-num" id="count-edge-linked">0</span>
+					</button>
+
+					<span class="hydration-status" id="hydration-status" aria-live="polite"
+						>Loading full index...</span
+					>
+				</div>
+
+				<!-- Master-Detail Split Workbench -->
+				<div class="workbench-grid">
+					<!-- Left: Catalog Ledger -->
+					<div class="catalog-pane" aria-label="API catalog list">
+						<div class="pane-header">
+							<span class="pane-caption" id="results-summary"
+								>Showing 1–40 of 9,766 working APIs</span
+							>
+							<div class="pagination-inline">
+								<button type="button" class="btn-ghost" id="prev-page-btn" disabled>
+									&larr; Prev
+								</button>
+								<span class="page-indicator tabular" id="page-indicator">1 / 245</span>
+								<button type="button" class="btn-ghost" id="next-page-btn">Next &rarr;</button>
+							</div>
+						</div>
+
+						<div
+							class="catalog-list"
+							id="catalog-list"
+							role="listbox"
+							aria-label="Verified APIs"
+						></div>
+
+						<div class="pane-footer">
+							<span class="pane-caption" id="results-summary-bottom"></span>
+							<div class="pagination-inline">
+								<button type="button" class="btn-ghost" id="prev-page-btn-bottom" disabled>
+									&larr; Prev
+								</button>
+								<button type="button" class="btn-ghost" id="next-page-btn-bottom">
+									Next &rarr;
+								</button>
+							</div>
+						</div>
+					</div>
+
+					<!-- Right: Live API Inspector & Runner -->
+					<aside class="inspector-pane" id="inspector-pane" aria-label="Live API workbench">
+						<div class="inspector-head">
+							<div class="inspector-title-row">
+								<div class="inspector-identity">
+									<div class="inspector-badges" id="insp-badges"></div>
+									<h2 id="insp-title">Select an API to inspect</h2>
+									<code class="inspector-endpoint" id="insp-endpoint"></code>
+								</div>
+								<div class="inspector-head-actions">
+									<button type="button" class="btn-outline btn-sm" id="insp-add-pipeline-btn">
+										+ Pipeline
+									</button>
+									<a
+										href="#"
+										target="_blank"
+										rel="noopener noreferrer"
+										class="btn-ghost btn-sm"
+										id="insp-ext-link"
+										>Docs &#8599;</a
+									>
+								</div>
+							</div>
+							<p class="inspector-desc" id="insp-desc"></p>
+
+							<!-- Live Upstream Telemetry Strip -->
+							<div class="live-telemetry-strip" id="insp-telemetry">
+								<div class="tele-item">
+									<span class="tele-label">Upstream</span>
+									<strong class="tele-val tabular" id="tele-status">Probing...</strong>
+								</div>
+								<div class="tele-item">
+									<span class="tele-label">30d Reliability</span>
+									<strong class="tele-val tabular" id="tele-reliability">—</strong>
+								</div>
+								<div class="tele-item">
+									<span class="tele-label">Total Runs</span>
+									<strong class="tele-val tabular" id="tele-runs">—</strong>
+								</div>
+								<div class="tele-item">
+									<span class="tele-label">30d Users</span>
+									<strong class="tele-val tabular" id="tele-users">—</strong>
+								</div>
+							</div>
+							<div class="reliability-track" id="reliability-track" aria-hidden="true">
+								<div class="reliability-fill" id="reliability-fill" style="width: 0%"></div>
+							</div>
+						</div>
+
+						<!-- Request Configuration & Auto-Schema Form -->
+						<div class="inspector-body">
+							<div class="section-bar">
+								<div class="subtab-group" role="tablist">
+									<button
+										type="button"
+										class="subtab is-active"
+										data-input-tab="form"
+										id="tab-input-form"
+									>
+										Schema Form
+									</button>
+									<button type="button" class="subtab" data-input-tab="json" id="tab-input-json">
+										Raw JSON
+									</button>
+								</div>
+								<div class="runner-actions">
+									<button type="button" class="btn-outline btn-sm" id="insp-refresh-btn">
+										Re-Probe Live
+									</button>
+									<button
+										type="button"
+										class="btn-secondary btn-sm is-hidden"
+										id="insp-run-edge-btn"
+									>
+										Run Free on Edge
+									</button>
+									<button type="button" class="btn-primary btn-sm" id="insp-run-btn">
+										Run Upstream API
+									</button>
+								</div>
+							</div>
+
+							<!-- Optional HTTP Path & Method bar for Partner APIs -->
+							<div class="partner-endpoint-bar is-hidden" id="partner-endpoint-bar">
+								<select id="partner-method-select" aria-label="HTTP Method">
+									<option value="POST">POST</option>
+									<option value="GET">GET</option>
+									<option value="PUT">PUT</option>
+									<option value="DELETE">DELETE</option>
+								</select>
+								<input
+									type="text"
+									id="partner-path-input"
+									aria-label="API endpoint path"
+									spellcheck="false"
+								/>
+							</div>
+
+							<div class="schema-form-wrap" id="schema-form-wrap">
+								<div id="schema-form-fields" class="schema-fields"></div>
+							</div>
+
+							<div class="raw-json-wrap is-hidden" id="raw-json-wrap">
+								<label for="raw-json-editor" class="sr-only">JSON Input Payload</label>
+								<textarea id="raw-json-editor" rows="9" spellcheck="false">{}</textarea>
+							</div>
+
+							<!-- Output / Code / Docs Tabs -->
+							<div class="output-section">
+								<div class="section-bar">
+									<div class="subtab-group" role="tablist">
+										<button
+											type="button"
+											class="subtab is-active"
+											data-out-tab="response"
+											id="tab-out-response"
+										>
+											Response
+										</button>
+										<button type="button" class="subtab" data-out-tab="table" id="tab-out-table">
+											Table
+										</button>
+										<button type="button" class="subtab" data-out-tab="code" id="tab-out-code">
+											Code Snippets
+										</button>
+										<button type="button" class="subtab" data-out-tab="readme" id="tab-out-readme">
+											Live README
+										</button>
+									</div>
+									<div class="output-meta" id="output-meta">
+										<span class="mono-meta" id="output-status-pill">Ready</span>
+										<button type="button" class="btn-ghost btn-xs" id="copy-output-btn">
+											Copy
+										</button>
+										<button type="button" class="btn-ghost btn-xs" id="download-output-btn">
+											Export JSON
+										</button>
+									</div>
+								</div>
+
+								<div class="output-panel is-active" id="panel-out-response">
+									<pre
+										class="code-well"
+										id="response-pre"
+									><code>Select any API to inspect its live upstream contract or execute a request.</code></pre>
+								</div>
+
+								<div class="output-panel" id="panel-out-table">
+									<div class="table-scroll" id="response-table-wrap">
+										<p class="empty-note">
+											Tabular view populates automatically when an API returns an array of records.
+										</p>
+									</div>
+								</div>
+
+								<div class="output-panel" id="panel-out-code">
+									<div class="lang-bar">
+										<button type="button" class="lang-btn is-active" data-lang="curl">cURL</button>
+										<button type="button" class="lang-btn" data-lang="js">JavaScript</button>
+										<button type="button" class="lang-btn" data-lang="python">Python</button>
+										<button type="button" class="lang-btn" data-lang="worker">
+											Cloudflare Worker
+										</button>
+										<button type="button" class="btn-ghost btn-xs ml-auto" id="copy-code-btn">
+											Copy Snippet
+										</button>
+									</div>
+									<pre class="code-well" id="code-snippet-pre"><code></code></pre>
+								</div>
+
+								<div class="output-panel" id="panel-out-readme">
+									<div class="readme-prose" id="readme-content">
+										<p class="empty-note">
+											Live documentation loads directly from upstream builds.
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</aside>
+				</div>
+			</section>
+
+			<!-- WORKSPACE 2: ZERO-KEY EDGE UTILITY SUITE -->
+			<section class="workspace" id="view-edge" aria-labelledby="edge-heading">
+				<div class="workspace-header">
+					<div>
+						<p class="kicker">Cloudflare Edge Runtime · Zero API Keys Required</p>
+						<h2 id="edge-heading">14 live utility APIs running natively at the edge.</h2>
+						<p class="lead-copy">
+							Inspired by the developer, validation, domain-health, and extraction utilities in
+							APIMesa and ApyHub. Every tool below executes directly inside this Worker—including
+							live DNS-over-HTTPS via 1.1.1.1, live webpage metadata extraction, and Web Crypto HMAC
+							signing.
+						</p>
+					</div>
+				</div>
+
+				<div class="edge-grid">
+					<div class="edge-list" id="edge-tool-list"></div>
+					<div class="edge-runner">
+						<div class="edge-runner-head">
+							<div>
+								<span class="provider-pill prov-edge">EDGE NATIVE</span>
+								<h3 id="edge-active-title">Select a utility</h3>
+								<p id="edge-active-desc" class="muted-copy"></p>
+							</div>
+							<button type="button" class="btn-primary" id="edge-execute-btn">
+								Execute on Edge
+							</button>
+						</div>
+
+						<div class="edge-split">
+							<div>
+								<label for="edge-input-json" class="field-label">Request JSON Payload</label>
+								<textarea
+									id="edge-input-json"
+									class="mono-textarea"
+									rows="11"
+									spellcheck="false"
+								></textarea>
+							</div>
+							<div>
+								<div class="field-label-row">
+									<span class="field-label">Live Edge Response</span>
+									<span class="mono-meta" id="edge-latency-meta">Idle</span>
+								</div>
+								<pre
+									class="code-well edge-output-pre"
+									id="edge-output-pre"
+								><code>Click "Execute on Edge" to run this API live.</code></pre>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- WORKSPACE 3: MULTI-API PIPELINE STUDIO -->
+			<section class="workspace" id="view-pipeline" aria-labelledby="pipeline-heading">
+				<div class="workspace-header">
+					<div>
+						<p class="kicker">Multi-API Composition · Chain Any Working Endpoint</p>
+						<h2 id="pipeline-heading">Compose &amp; execute multi-API workflows.</h2>
+						<p class="lead-copy">
+							Chain Zero-Key Edge APIs with Apify, ApyHub, APIMesa, and Blotato endpoints. Reference
+							earlier step outputs using <code>{{prev.field}}</code>, run end-to-end live, or export
+							the full script.
+						</p>
+					</div>
+					<div class="header-action-row">
+						<button type="button" class="btn-outline" id="pipeline-export-btn">
+							Export JS Script
+						</button>
+						<button type="button" class="btn-primary" id="pipeline-run-all-btn">
+							Run Pipeline Live
+						</button>
+					</div>
+				</div>
+
+				<div class="recipe-bar">
+					<span class="recipe-label">Starter Recipes:</span>
+					<button type="button" class="recipe-btn is-active" data-recipe="domain-intel">
+						Domain Intelligence Audit (Zero-Key)
+					</button>
+					<button type="button" class="recipe-btn" data-recipe="contract-audit">
+						API Contract &amp; Webhook Chain (Zero-Key)
+					</button>
+					<button type="button" class="recipe-btn" data-recipe="creator-stack">
+						Creator Scraping &amp; Publishing Stack (Apify + Edge + Blotato)
+					</button>
+					<button type="button" class="btn-ghost btn-sm ml-auto" id="pipeline-clear-btn">
+						Clear Steps
+					</button>
+				</div>
+
+				<div class="pipeline-layout">
+					<div class="pipeline-steps" id="pipeline-steps-list"></div>
+					<div class="pipeline-console">
+						<div class="field-label-row">
+							<span class="field-label">Execution Trace &amp; Combined Output</span>
+							<span class="mono-meta" id="pipeline-status-meta">Ready</span>
+						</div>
+						<pre
+							class="code-well pipeline-output-pre"
+							id="pipeline-output-pre"
+						><code>Select a starter recipe or add APIs from the Workbench, then click "Run Pipeline Live".</code></pre>
+					</div>
+				</div>
+			</section>
+
+			<!-- WORKSPACE 4: LIVE PULSE & VERIFICATION AUDIT -->
+			<section class="workspace" id="view-pulse" aria-labelledby="pulse-heading">
+				<div class="workspace-header">
+					<div>
+						<p class="kicker">Real-Time Upstream Verification &amp; Audit Ledger</p>
+						<h2 id="pulse-heading">Live health prober &amp; Mega List audit.</h2>
+						<p class="lead-copy">
+							Every entry from <code>cporter202/API-mega-list</code> was verified against live
+							upstream servers. Probe any category right now directly from Cloudflare's edge to
+							measure real-time latency and 30-day reliability.
+						</p>
+					</div>
+				</div>
+
+				<!-- Audit Breakdown Table -->
+				<div class="audit-section">
+					<h3 class="section-subtitle">Catalog Verification Summary</h3>
+					<div class="table-scroll">
+						<table class="ledger-table" id="audit-table">
+							<thead>
+								<tr>
+									<th>Provider</th>
+									<th>Upstream Gateway</th>
+									<th class="num">Listed in Repo</th>
+									<th class="num">Verified Working</th>
+									<th class="num">Dead / Private Filtered</th>
+									<th class="num">Pass Rate</th>
+								</tr>
+							</thead>
+							<tbody id="audit-table-body"></tbody>
+						</table>
+					</div>
+				</div>
+
+				<!-- Live Batch Prober -->
+				<div class="prober-section">
+					<div class="prober-bar">
+						<div>
+							<h3 class="section-subtitle">Live Parallel Edge Prober</h3>
+							<p class="muted-copy">
+								Ping 12 real upstream APIs simultaneously from Cloudflare Edge and inspect live HTTP
+								responses.
+							</p>
+						</div>
+						<div class="prober-controls">
+							<select id="probe-scope-select" aria-label="Category to probe">
+								<option value="top">Top 12 Most Active APIs</option>
+								<option value="AI">AI APIs</option>
+								<option value="Social Media">Social Media APIs</option>
+								<option value="Lead Generation">Lead Generation APIs</option>
+								<option value="E-commerce">E-commerce APIs</option>
+								<option value="MCP Servers">MCP Servers</option>
+								<option value="apyhub">ApyHub Utility APIs</option>
+								<option value="apimesa">APIMesa + Blotato Gateways</option>
+							</select>
+							<button type="button" class="btn-primary" id="run-batch-probe-btn">
+								Probe 12 Live Now
+							</button>
+						</div>
+					</div>
+					<div class="table-scroll">
+						<table class="ledger-table">
+							<thead>
+								<tr>
+									<th>API</th>
+									<th>Provider</th>
+									<th>Status</th>
+									<th class="num">Latency</th>
+									<th class="num">30d Success</th>
+									<th class="num">30d Users</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody id="probe-results-body">
+								<tr>
+									<td colspan="7" class="empty-cell">
+										Click "Probe 12 Live Now" to run a real-time parallel check from Cloudflare
+										Edge.
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<!-- Live Apify Store Pulse -->
+				<div class="pulse-section">
+					<div class="prober-bar">
+						<div>
+							<h3 class="section-subtitle">Live Upstream Network Pulse</h3>
+							<p class="muted-copy">
+								Fetched directly from <code>api.apify.com/v2/store</code> via our Worker edge cache.
+							</p>
+						</div>
+						<button type="button" class="btn-outline" id="refresh-pulse-btn">
+							Refresh Live Pulse
+						</button>
+					</div>
+					<div class="pulse-grid" id="live-pulse-grid"></div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="footer-inner">
+				<span
+					>API Mega Hub · Open-source unified gateway for
+					<a
+						href="https://github.com/cporter202/API-mega-list"
+						target="_blank"
+						rel="noopener noreferrer"
+						>cporter202/API-mega-list</a
+					></span
+				>
+				<span class="mono-meta"
+					>Deployed on Cloudflare Workers ·
+					<a
+						href="https://github.com/Danielgriva/api-mega-hub"
+						target="_blank"
+						rel="noopener noreferrer"
+						>Danielgriva/api-mega-hub</a
+					></span
+				>
+			</div>
+		</footer>
+
+		<!-- API Key Vault Modal -->
+		<div
+			class="modal-backdrop is-hidden"
+			id="vault-modal"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="vault-title"
+		>
+			<div class="modal-sheet">
+				<div class="modal-head">
+					<div>
+						<p class="kicker">Browser-Local Credential Vault</p>
+						<h2 id="vault-title">Provider API Keys</h2>
+					</div>
+					<button type="button" class="btn-ghost" id="close-vault-btn" aria-label="Close vault">
+						Close &times;
+					</button>
+				</div>
+				<p class="muted-copy">
+					Keys are stored only in your browser's <code>localStorage</code> and forwarded per-request
+					to the target provider through the Cloudflare Worker proxy. Nothing is stored or logged
+					server-side.
+				</p>
+
+				<form id="vault-form" class="vault-form">
+					<div class="vault-field">
+						<label for="key-apify"
+							>Apify API Token
+							<span class="muted-inline"
+								>(unlocks live execution for all 9,428 Apify APIs)</span
+							></label
+						>
+						<input type="password" id="key-apify" placeholder="apify_api_..." autocomplete="off" />
+					</div>
+					<div class="vault-field">
+						<label for="key-apimesa"
+							>APIMesa API Key
+							<span class="muted-inline">(unlocks all 170 APIMesa APIs)</span></label
+						>
+						<input type="password" id="key-apimesa" placeholder="x-api-key..." autocomplete="off" />
+					</div>
+					<div class="vault-field">
+						<label for="key-apyhub"
+							>ApyHub Token
+							<span class="muted-inline">(unlocks all 167 ApyHub Utility APIs)</span></label
+						>
+						<input type="password" id="key-apyhub" placeholder="APY0..." autocomplete="off" />
+					</div>
+					<div class="vault-field">
+						<label for="key-blotato"
+							>Blotato API Key
+							<span class="muted-inline">(unlocks Blotato Social Media API)</span></label
+						>
+						<input type="password" id="key-blotato" placeholder="blotato_..." autocomplete="off" />
+					</div>
+
+					<div class="modal-foot">
+						<button type="button" class="btn-ghost" id="clear-vault-btn">Clear All Keys</button>
+						<button type="submit" class="btn-primary">Save to Browser</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<script type="module" src="/client/app.js"></script>
+	</body>
+</html>
